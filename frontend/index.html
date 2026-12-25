@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F6F1">
+  <meta name="description" content="Turn a spoken civic concern into a clear grievance or RTI application.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>NagarSeva — Your voice, heard</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NagarSeva home"><span class="brand-mark" aria-hidden="true">N</span><span>Nagar<span class="brand-accent">Seva</span></span></a>
+    <div class="status" id="api-status" role="status" aria-live="polite"><span class="status-dot"></span><span>Checking service…</span></div>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">CIVIC HELP, MADE SIMPLE</p>
+      <h1>Your voice.<br><span>Your right to be heard.</span></h1>
+      <p class="lede">Tell us what’s happening in your community. We’ll help you prepare a clear grievance or RTI application.</p>
+      <div class="trust"><span aria-hidden="true">●</span> Your information stays yours. Review everything before you use it.</div>
+    </section>
+    <form id="request-form" novalidate>
+      <section class="card" aria-labelledby="tell-heading">
+        <div class="section-heading"><span class="step">1</span><div><h2 id="tell-heading">Tell us what happened</h2><p>Speak naturally in your preferred language, or type it below.</p></div></div>
+        <div class="field-row">
+          <label class="field">Language you’ll speak
+            <select id="source-language" name="source_language">
+              <option value="unknown" selected>Auto / Unknown</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option><option value="en-IN">English</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="te-IN">తెలుగు (Telugu)</option><option value="bn-IN">বাংলা (Bengali)</option><option value="mr-IN">मराठी (Marathi)</option><option value="gu-IN">ગુજરાતી (Gujarati)</option><option value="kn-IN">ಕನ್ನಡ (Kannada)</option><option value="ml-IN">മലയാളം (Malayalam)</option><option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option><option value="od-IN">ଓଡ଼ିଆ (Odia)</option>
+            </select>
+          </label>
+        </div>
+        <div class="recorder">
+          <button type="button" class="record-button" id="record-button" aria-label="Start recording"><span class="mic" aria-hidden="true">🎙</span><span id="record-label">Tap to speak</span></button>
+          <p class="record-hint" id="record-hint">Up to 60 seconds <span aria-hidden="true">·</span> <span id="record-time">00:00</span></p>
+          <label class="upload-link" for="audio-file">Or upload an audio file</label>
+          <input id="audio-file" type="file" accept="audio/*" class="visually-hidden">
+          <p class="small-note" id="audio-name" aria-live="polite"></p>
+        </div>
+        <label class="field transcript-field" for="transcript">Your concern <span class="optional">(edit the transcript if needed)</span>
+          <textarea id="transcript" name="transcript" rows="5" maxlength="10000" placeholder="Describe the issue, where it is happening, and what action you would like the authority to take…"></textarea>
+          <span class="transcript-meta"><span id="detected-language" class="language-pill hidden" role="status" aria-live="polite"></span><span class="counter"><span id="char-count">0</span>/10,000</span></span>
+        </label>
+      </section>
+      <section class="card" aria-labelledby="details-heading">
+        <div class="section-heading"><span class="step">2</span><div><h2 id="details-heading">Shape your application</h2><p>Add a few details to help address it to the right place.</p></div></div>
+        <fieldset class="choice-group"><legend>What would you like to prepare?</legend>
+          <label class="choice"><input type="radio" name="doc_type" value="civic_grievance" checked><span><strong>Grievance</strong><small>Report a problem and request action</small></span></label>
+          <label class="choice"><input type="radio" name="doc_type" value="rti_application"><span><strong>RTI application</strong><small>Request information held by a public authority</small></span></label>
+        </fieldset>
+        <div class="field-row">
+          <label class="field">City / district<input id="city" name="city_or_authority" type="text" maxlength="160" placeholder="e.g. Jaipur"></label>
+          <label class="field">Regional language
+            <select id="target-language" name="target_language"><option value="hi-IN">हिन्दी (Hindi)</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="te-IN">తెలుగు (Telugu)</option><option value="bn-IN">বাংলা (Bengali)</option><option value="mr-IN">मराठी (Marathi)</option><option value="gu-IN">ગુજરાતી (Gujarati)</option><option value="kn-IN">ಕನ್ನಡ (Kannada)</option><option value="ml-IN">മലയാളം (Malayalam)</option><option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option><option value="od-IN">ଓଡ଼ିଆ (Odia)</option></select>
+          </label>
+        </div>
+        <label class="field">Department or public authority <span class="optional">(if known)</span><input id="authority" name="authority" type="text" maxlength="200" placeholder="e.g. Municipal Corporation"></label>
+        <button type="submit" class="primary-button" id="draft-button">Prepare my draft <span aria-hidden="true">→</span></button>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+    </form>
+    <section class="card results hidden" id="results" aria-labelledby="result-heading">
+      <div class="section-heading result-title"><span class="step">✓</span><div><h2 id="result-heading">Your draft is ready to review</h2><p>Check names, dates and details before submitting.</p></div></div>
+      <div id="summary-chips" class="chips"></div>
+      <div id="missing-fields" class="missing hidden"><strong>Consider adding these details</strong><ul id="missing-list"></ul></div>
+      <div class="draft-grid"><article class="draft-pane"><div class="pane-heading"><h3 id="source-title">English Draft</h3><button class="text-button copy-button" data-copy="source-draft">Copy</button></div><pre id="source-draft"></pre></article><article class="draft-pane"><div class="pane-heading"><h3 id="target-title">Regional Language Draft</h3><button class="text-button copy-button" data-copy="target-draft">Copy</button></div><pre id="target-draft"></pre></article></div>
+      <div class="result-actions"><button type="button" id="download-button" class="secondary-button">Download drafts</button><button type="button" id="read-button" class="secondary-button">🔊 Read aloud</button></div>
+    </section>
+    <footer>Made to help every citizen be heard <span>·</span> NagarSeva does not file or submit applications for you.</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
