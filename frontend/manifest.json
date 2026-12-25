@@ -1,0 +1,10 @@
+{
+  "name": "NagarSeva",
+  "short_name": "NagarSeva",
+  "description": "Prepare a civic grievance or RTI application.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#276345",
+  "icons": []
+}
